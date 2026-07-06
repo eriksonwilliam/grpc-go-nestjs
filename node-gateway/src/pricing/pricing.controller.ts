@@ -10,16 +10,19 @@ import {
 import { status } from '@grpc/grpc-js';
 import { PRICING_CLIENT, type PricingClient, type Quote } from './pricing-client.interface';
 
+interface QuoteQuery {
+  productId?: string;
+  quantity?: string;
+  coupon?: string;
+}
+
 @Controller('quote')
 export class PricingController {
   constructor(@Inject(PRICING_CLIENT) private readonly client: PricingClient) {}
 
   @Get()
-  async getQuote(
-    @Query('productId') productId?: string,
-    @Query('quantity') quantity?: string,
-    @Query('coupon') coupon?: string,
-  ): Promise<Quote> {
+  async getQuote(@Query() query: QuoteQuery): Promise<Quote> {
+    const { productId, quantity, coupon } = query;
     if (!productId) {
       throw new BadRequestException('productId e obrigatorio');
     }
