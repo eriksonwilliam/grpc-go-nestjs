@@ -1,0 +1,15 @@
+services:
+  pricing-server:
+    build: ./go-server
+    environment:
+      GRPC_ADDR: ":50051"
+
+  gateway:
+    build: ./node-gateway
+    environment:
+      GO_SERVER_ADDR: pricing-server:50051
+      PORT: "3000"
+    ports:
+      - "3000:3000"
+    depends_on:
+      - pricing-server

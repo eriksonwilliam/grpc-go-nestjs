@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package pricing.v1;
+
+option go_package = "github.com/eriksonwilliam/grpc-go-nestjs/go-server/gen/pricingv1;pricingv1";
+
+// Servico de precificacao: dado um produto, quantidade e cupom, retorna a cotacao.
+service PricingService {
+  rpc GetQuote(GetQuoteRequest) returns (Quote);
+}
+
+message GetQuoteRequest {
+  string product_id = 1;
+  int32 quantity = 2;
+  string coupon = 3;
+}
+
+message Quote {
+  string product_id = 1;
+  int32 quantity = 2;
+  int64 unit_price_cents = 3;
+  int64 subtotal_cents = 4;
+  int64 discount_cents = 5;
+  int64 total_cents = 6;
+}

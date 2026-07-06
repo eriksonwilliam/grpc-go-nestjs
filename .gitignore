@@ -1,0 +1,13 @@
+# Go
+go-server/server.exe
+go-server/coverage.out
+
+# Node
+node-gateway/node_modules/
+node-gateway/dist/
+coverage/
+
+*.log
+.DS_Store
+.idea/
+.vscode/
